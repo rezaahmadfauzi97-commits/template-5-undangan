@@ -83,7 +83,9 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.9);border:1px soli
 </style>
 </head>
 <body class="locked">
-<video id="bgVideo" autoplay muted loop playsinline preload="auto" src="video-pink.mp4"></video>
+<video id="bgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="cover-pink.jpg">
+<source src="video-pink.mp4?v=3" type="video/mp4">
+</video>
 <div id="bgOverlay"></div>
 <button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
 <audio id="lagu" loop src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
@@ -212,10 +214,15 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.9);border:1px soli
 <script>
 let playing=false,obs;
 const bg=document.getElementById('bgVideo');
-bg.playbackRate=0.7;
-bg.play().catch(()=>{});
+function playBg(){bg.muted=true;bg.defaultMuted=true;bg.setAttribute('muted','');bg.playbackRate=0.7;const pr=bg.play();if(pr)pr.catch(()=>{});}
+playBg();
+window.addEventListener('load',playBg);
+document.addEventListener('touchstart',playBg,{passive:true});
+document.addEventListener('click',playBg);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)playBg();});
+setInterval(()=>{if(bg.paused)playBg();},2000);
 function startObserver(){obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.a-up,.a-left,.a-right,.a-zoom,.a-fade').forEach(e=>obs.observe(e));}
-function bukaUndangan(){document.getElementById('cover').classList.add('hide');document.body.classList.remove('locked');window.scrollTo(0,0);bg.play().catch(()=>{});document.getElementById('lagu').play().catch(()=>{});document.getElementById('musicBtn').innerText='⏸️';playing=true;setTimeout(startObserver,400);}
+function bukaUndangan(){document.getElementById('cover').classList.add('hide');document.body.classList.remove('locked');window.scrollTo(0,0);playBg();document.getElementById('lagu').play().catch(()=>{});document.getElementById('musicBtn').innerText='⏸️';playing=true;setTimeout(startObserver,400);}
 function copyGift(t,n){navigator.clipboard.writeText(t).then(()=>alert(n+' udah ke-copy!')).catch(()=>alert(t));}
 function kirimRSVP(){let n=document.getElementById('nama').value.trim()||'Tamu',u=document.getElementById('ucapan').value.trim();if(!u)return alert('Isi ucapan dulu ya!');let d=document.createElement('div');d.className='wish';d.innerHTML='<b>'+n+'</b><small> • Baru aja</small><p>'+u.replace(/</g,'&lt;')+'</p>';document.getElementById('wishList').prepend(d);let c=document.getElementById('wishCount');c.innerText=+c.innerText+1;alert('Makasih '+n+'!');document.getElementById('ucapan').value='';}
 const p=new URLSearchParams(location.search);if(p.get('to')){document.getElementById('toNameCover').innerText=p.get('to');document.getElementById('nama').value=p.get('to');}
