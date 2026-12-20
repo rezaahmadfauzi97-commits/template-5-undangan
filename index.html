@@ -37,10 +37,22 @@ img{max-width:100%;display:block}
 .section{padding:44px 24px}
 .section h3{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;line-height:1.15;color:#7A4453}
 .section p{font-size:13px;line-height:1.8;color:#8A5A67}
-.card{border:1px solid #EFD2DA;background:rgba(255,255,255,.78);border-radius:28px;padding:18px;box-shadow:0 16px 40px rgba(183,110,121,.14);margin:20px 0}
-.card img{width:100%;height:400px;object-fit:cover;border-radius:999px 999px 20px 20px}
+.card{position:relative;border:1px solid #E3B7C2;outline:1px solid rgba(227,183,194,.6);outline-offset:6px;background:rgba(255,255,255,.82);border-radius:32px;padding:22px 18px;box-shadow:0 16px 40px rgba(183,110,121,.16);margin:28px 6px}
+.card img{width:100%;height:400px;object-fit:cover;border-radius:999px 999px 20px 20px;border:4px solid #F7DCE3}
 .card .name{font-family:'Pinyon Script',cursive;font-size:42px;line-height:1.1;margin:14px 0 6px;color:#B76E79}
 .card p{font-size:12px;line-height:1.7;color:#8A5A67}
+.rose{position:absolute;z-index:5;line-height:1;filter:drop-shadow(0 4px 8px rgba(183,110,121,.35));animation:sway 3.5s ease-in-out infinite alternate;pointer-events:none}
+.rose.tl{top:-22px;left:-14px;font-size:52px;transform:rotate(-18deg)}
+.rose.tr{top:-20px;right:-12px;font-size:44px;transform:rotate(20deg);animation-delay:.6s}
+.rose.bl{bottom:-18px;left:-10px;font-size:40px;transform:rotate(14deg);animation-delay:1.1s}
+.rose.br{bottom:-22px;right:-14px;font-size:54px;transform:rotate(-16deg);animation-delay:.3s}
+.rose.small{font-size:26px}
+.rose.tl2{top:6px;left:34px}
+.rose.tr2{top:10px;right:38px}
+.rose.bl2{bottom:8px;left:40px}
+.rose.br2{bottom:6px;right:42px}
+.floral-line{font-size:15px;letter-spacing:6px;margin:10px 0 2px}
+@keyframes sway{from{margin-top:0}to{margin-top:-6px}}
 .ig{display:inline-block;background:#B76E79;color:#FFF7F9;font-size:11px;font-weight:700;padding:7px 16px;border-radius:100px;margin-top:12px}
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
 .count div{border:1px solid #EFD2DA;background:rgba(255,255,255,.8);border-radius:18px;padding:14px 0}
@@ -113,9 +125,29 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.9);border:1px soli
 </div>
 
 <div style="padding:0 24px">
-<div class="card a-left"><img src="bride-pink.jpg"><div class="name">Kayla Zahra Prameswari</div><p>Putri Pertama Dari<br>Bapak Rizky Prameswara & Ibu Nadia Zahra</p><span class="ig">@kayla.zahra</span></div>
+<div class="card a-left">
+<span class="rose tl">🌹</span><span class="rose small tl2">🌸</span>
+<span class="rose tr">🌷</span><span class="rose small tr2">🌸</span>
+<span class="rose bl">🌷</span><span class="rose small bl2">🌿</span>
+<span class="rose br">🌹</span><span class="rose small br2">🌸</span>
+<img src="bride-pink.jpg">
+<div class="floral-line">🌸 🌹 🌸</div>
+<div class="name">Kayla Zahra Prameswari</div>
+<p>Putri Pertama Dari<br>Bapak Rizky Prameswara & Ibu Nadia Zahra</p>
+<span class="ig">@kayla.zahra</span>
+</div>
 <div class="script a-zoom" style="font-size:44px;color:#C98A9B">&</div>
-<div class="card a-right"><img src="groom-pink.jpg"><div class="name">Arshaka Pradana Wijaya</div><p>Putra Kedua Dari<br>Bapak Bima Wijaya & Ibu Ratna Pradana</p><span class="ig">@arshaka.pradana</span></div>
+<div class="card a-right">
+<span class="rose tl">🌷</span><span class="rose small tl2">🌸</span>
+<span class="rose tr">🌹</span><span class="rose small tr2">🌿</span>
+<span class="rose bl">🌹</span><span class="rose small bl2">🌸</span>
+<span class="rose br">🌷</span><span class="rose small br2">🌸</span>
+<img src="groom-pink.jpg">
+<div class="floral-line">🌸 🌹 🌸</div>
+<div class="name">Arshaka Pradana Wijaya</div>
+<p>Putra Kedua Dari<br>Bapak Bima Wijaya & Ibu Ratna Pradana</p>
+<span class="ig">@arshaka.pradana</span>
+</div>
 </div>
 
 <div class="section">
@@ -148,7 +180,7 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.9);border:1px soli
 <img class="a-left" src="gallery4-pink.jpg">
 <img class="a-right" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800">
 <img class="a-left" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800">
-<img class="a-right" src="https://images.unsplash.com/photo-1583939003579-73e3918a45a?w=800" onerror="this.src='https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=800'">
+<img class="a-right" src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=800">
 </div>
 
 <div class="section" style="margin-top:24px">
