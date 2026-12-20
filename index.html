@@ -14,7 +14,8 @@
 *{margin:0;padding:0;box-sizing:border-box;max-width:100%}
 html{scroll-behavior:smooth;overflow-x:hidden;background:#F7DCE3}
 body{font-family:'Inter',sans-serif;background:transparent;color:#5B3A44;text-align:center;overflow-x:hidden;width:100%;max-width:430px;margin:0 auto;position:relative}
-body.locked{overflow:hidden}
+body.locked{overflow:hidden;position:fixed;left:50%;transform:translateX(-50%);width:100%;height:100%}
+body.locked>div:not(#bgOverlay):not(#cover){visibility:hidden}
 body>div:not(#bgOverlay):not(#cover){position:relative;z-index:3}
 img{max-width:100%;display:block}
 .script{font-family:'Pinyon Script',cursive;font-weight:400}
@@ -85,7 +86,7 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.9);border:1px soli
 </style>
 </head>
 <body class="locked">
-<video id="bgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" src="video-pink.mp4"></video>
+<video id="bgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" src="video-pink.mp4?v=5"></video>
 <img id="posterImg" src="cover-pink.jpg">
 <div id="bgOverlay"></div>
 <button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
