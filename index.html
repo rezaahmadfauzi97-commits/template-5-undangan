@@ -13,8 +13,9 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;max-width:100%}
 html{scroll-behavior:smooth;overflow-x:hidden;background:#F7DCE3}
-body{font-family:'Inter',sans-serif;background:#FFF7F9;color:#5B3A44;text-align:center;overflow-x:hidden;width:100%;max-width:430px;margin:0 auto;position:relative}
+body{font-family:'Inter',sans-serif;background:transparent;color:#5B3A44;text-align:center;overflow-x:hidden;width:100%;max-width:430px;margin:0 auto;position:relative}
 body.locked{overflow:hidden}
+body>div:not(#bgOverlay):not(#cover){position:relative;z-index:2}
 img{max-width:100%;display:block}
 .script{font-family:'Pinyon Script',cursive;font-weight:400}
 .serif{font-family:'Playfair Display',serif}
@@ -23,8 +24,8 @@ img{max-width:100%;display:block}
 .divider:after{content:"✿";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#FFF7F9;padding:0 8px;font-size:12px;color:#C98A9B}
 .btn{display:inline-block;background:#B76E79;color:#FFF7F9;padding:12px 30px;border-radius:100px;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:1px;border:1px solid #B76E79}
 .btn-outline{display:inline-block;background:transparent;color:#B76E79;padding:11px 28px;border-radius:100px;text-decoration:none;font-weight:700;font-size:12px;letter-spacing:1px;border:1px solid #B76E79}
-#bgVideo{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100%;object-fit:cover;z-index:-2}
-#bgOverlay{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:-1;background:linear-gradient(180deg,rgba(255,247,249,.55),rgba(255,240,244,.88) 45%,rgba(255,247,249,.96))}
+#bgVideo{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:100%;object-fit:cover;z-index:0}
+#bgOverlay{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1;background:linear-gradient(180deg,rgba(255,247,249,.45),rgba(255,240,244,.82) 45%,rgba(255,247,249,.94))}
 #cover{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px;transition:transform 1.4s cubic-bezier(.22,1,.36,1),opacity 1.4s ease}
 #cover.hide{transform:translateX(-50%) translateY(-100%);opacity:0;pointer-events:none}
 .arch{width:100%;border:1px solid #E3B7C2;border-radius:999px 999px 24px 24px;padding:10px;background:rgba(255,255,255,.65);box-shadow:0 20px 50px rgba(183,110,121,.25)}
@@ -82,7 +83,7 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.9);border:1px soli
 </style>
 </head>
 <body class="locked">
-<video id="bgVideo" autoplay muted loop playsinline src="video-pink.mp4"></video>
+<video id="bgVideo" autoplay muted loop playsinline preload="auto" src="video-pink.mp4"></video>
 <div id="bgOverlay"></div>
 <button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
 <audio id="lagu" loop src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
@@ -210,9 +211,11 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.9);border:1px soli
 
 <script>
 let playing=false,obs;
-document.getElementById('bgVideo').playbackRate=0.7;
+const bg=document.getElementById('bgVideo');
+bg.playbackRate=0.7;
+bg.play().catch(()=>{});
 function startObserver(){obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.a-up,.a-left,.a-right,.a-zoom,.a-fade').forEach(e=>obs.observe(e));}
-function bukaUndangan(){document.getElementById('cover').classList.add('hide');document.body.classList.remove('locked');window.scrollTo(0,0);document.getElementById('lagu').play().catch(()=>{});document.getElementById('musicBtn').innerText='⏸️';playing=true;setTimeout(startObserver,400);}
+function bukaUndangan(){document.getElementById('cover').classList.add('hide');document.body.classList.remove('locked');window.scrollTo(0,0);bg.play().catch(()=>{});document.getElementById('lagu').play().catch(()=>{});document.getElementById('musicBtn').innerText='⏸️';playing=true;setTimeout(startObserver,400);}
 function copyGift(t,n){navigator.clipboard.writeText(t).then(()=>alert(n+' udah ke-copy!')).catch(()=>alert(t));}
 function kirimRSVP(){let n=document.getElementById('nama').value.trim()||'Tamu',u=document.getElementById('ucapan').value.trim();if(!u)return alert('Isi ucapan dulu ya!');let d=document.createElement('div');d.className='wish';d.innerHTML='<b>'+n+'</b><small> • Baru aja</small><p>'+u.replace(/</g,'&lt;')+'</p>';document.getElementById('wishList').prepend(d);let c=document.getElementById('wishCount');c.innerText=+c.innerText+1;alert('Makasih '+n+'!');document.getElementById('ucapan').value='';}
 const p=new URLSearchParams(location.search);if(p.get('to')){document.getElementById('toNameCover').innerText=p.get('to');document.getElementById('nama').value=p.get('to');}
