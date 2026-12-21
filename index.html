@@ -23,17 +23,25 @@ img{display:block;max-width:100%}
 #bgOverlay{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100vw;max-width:430px;height:100dvh;z-index:2;background:linear-gradient(rgba(255,250,246,.55),rgba(255,246,242,.68),rgba(255,250,246,.78))}
 #cover{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:1.4s cubic-bezier(.22,1,.36,1)}
 #cover.hide{transform:translateX(-50%) translateY(-100%);opacity:0;pointer-events:none}
-.frame-wrap{position:relative;height:540px;width:100%}
+.frame-wrap{position:relative;height:540px;width:92%;margin:auto;overflow:hidden;border-radius:999px 999px 28px 28px;box-shadow:0 24px 50px rgba(183,110,121,.18)}
 .frame-wrap.small{height:450px}
-.frame-wrap .photo{position:absolute;left:11%;top:7%;width:78%;height:86%;object-fit:cover;object-position:center 18%;border-radius:999px 999px 24px 24px}
+.frame-wrap .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;animation:kenburns 14s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{scale:1.02}to{scale:1.09}}
 .frame-wrap .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;mix-blend-mode:multiply;pointer-events:none;z-index:5}
+.frame-wrap svg{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);z-index:4;pointer-events:none}
+.frame-wrap svg path{fill:none;stroke:rgba(198,161,91,.85);stroke-width:1.2;stroke-dasharray:1200;stroke-dashoffset:1200}
+.show .frame-wrap svg path,#cover .frame-wrap svg path{animation:draw 3.2s ease forwards .4s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.frame-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;z-index:3;pointer-events:none}
+.show .frame-wrap:after,#cover .frame-wrap:after{animation:shine 2.6s ease 1.2s both}
+@keyframes shine{to{background-position:-120% 0}}
 .cover-btn,.copy-btn{background:#B76E79;color:#fff;border:0;border-radius:100px;padding:14px 28px;font-weight:700;width:100%;margin-top:18px;cursor:pointer}
 .section{padding:44px 24px}.section p{font-size:13px;line-height:1.8;color:#7A656B}
 .section h3{font-family:'Playfair Display',serif;font-size:32px;color:#4A343B}
 .divider{width:60px;height:1px;background:#C9A6AC;margin:18px auto;position:relative}
 .divider:after{content:"✿";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:0 8px;font-size:12px;color:#B76E79}
 .person{padding:10px 6px 6px}
-.person .name{font-family:'Pinyon Script',cursive;font-size:44px;line-height:1.15;margin:6px 0;color:#B76E79}
+.person .name{font-family:'Pinyon Script',cursive;font-size:44px;line-height:1.15;margin:16px 0 6px;color:#B76E79}
 .person p{font-size:12px;line-height:1.7;color:#7A656B}
 .ig{display:inline-block;background:#B76E79;color:#fff;font-size:11px;font-weight:700;padding:7px 16px;border-radius:100px;margin-top:12px}
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
@@ -63,13 +71,13 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.92);border:1px sol
 .wish{background:rgba(255,255,255,.9);border:1px solid #EFD2DA;border-radius:18px;padding:14px;margin-bottom:10px;text-align:left}
 .wish b{color:#4A343B}.wish p{font-size:13px;color:#7A656B}.wish small{color:#B08A8F}
 .music{position:fixed;right:14px;bottom:20px;z-index:998;width:46px;height:46px;border-radius:50%;background:#B76E79;color:#fff;border:0}
-@keyframes up{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
-@keyframes left{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
-@keyframes right{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
-@keyframes zoom{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
-.anim-up{animation:up 2.2s both}.d1{animation-delay:.3s}.d2{animation-delay:.9s}.d3{animation-delay:1.5s}.d4{animation-delay:2.1s}
+@keyframes up{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
+@keyframes left{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes right{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.anim-up{animation:up 1.8s both}.d1{animation-delay:.2s}.d2{animation-delay:.6s}.d3{animation-delay:1s}.d4{animation-delay:1.4s}
 .a-up,.a-left,.a-right,.a-zoom{opacity:0}
-.a-up.show{animation:up 2.2s both}.a-left.show{animation:left 2.2s both}.a-right.show{animation:right 2.2s both}.a-zoom.show{animation:zoom 2.2s both}
+.a-up.show{animation:up 1.6s both}.a-left.show{animation:left 1.6s both}.a-right.show{animation:right 1.6s both}.a-zoom.show{animation:zoom 1.6s both}
 </style></head>
 <body class="locked">
 <video id="bgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" src="video-pink.mp4?v=5"></video>
@@ -78,9 +86,9 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.92);border:1px sol
 <audio id="lagu" loop src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
 <div id="cover">
 <p class="label anim-up d1">The Wedding Of</p>
-<h1 class="script anim-up d2" style="font-size:54px;color:#B76E79;margin:10px 0 6px">Kayla & Arshaka</h1>
-<div class="frame-wrap small anim-up d3"><img class="photo" src="cover-pink.jpg"><img class="frame" src="bunga-pink2.jpg"></div>
-<div class="anim-up d4" style="width:100%;margin-top:10px">
+<h1 class="script anim-up d2" style="font-size:54px;color:#B76E79;margin:10px 0 14px">Kayla & Arshaka</h1>
+<div class="frame-wrap small anim-up d3"><img class="photo" src="cover-pink.jpg"><svg viewBox="0 0 100 140" preserveAspectRatio="none"><path d="M2,138 L2,50 A48,48 0 0 1 98,50 L98,138"/></svg><img class="frame" src="bunga-pink2.jpg"></div>
+<div class="anim-up d4" style="width:100%;margin-top:16px">
 <p style="font-size:11px;color:#7A656B">Yth. Bapak / Ibu / Saudara/i</p>
 <b id="toNameCover" style="font-family:'Playfair Display',serif;font-size:18px;color:#4A343B">Tamu Undangan</b>
 <button class="cover-btn" onclick="bukaUndangan()">BUKA UNDANGAN</button></div></div>
@@ -92,10 +100,10 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.92);border:1px sol
 <p class="label" style="margin-top:14px">Q.S. Ar-Rum : 21</p>
 <p class="a-up" style="margin-top:20px">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p></div>
 <div style="padding:0 24px">
-<div class="person a-left"><div class="frame-wrap"><img class="photo" src="bride-pink.jpg"><img class="frame" src="bunga-pink2.jpg"></div>
+<div class="person a-left"><div class="frame-wrap"><img class="photo parallax" src="bride-pink.jpg"><svg viewBox="0 0 100 140" preserveAspectRatio="none"><path d="M2,138 L2,50 A48,48 0 0 1 98,50 L98,138"/></svg><img class="frame" src="bunga-pink2.jpg"></div>
 <div class="name">Kayla Zahra Prameswari</div><p>Putri Pertama Dari<br>Bapak Rizky Prameswara & Ibu Nadia Zahra</p><span class="ig">@kayla.zahra</span></div>
 <div class="script a-zoom" style="font-size:44px;color:#B76E79;margin:18px 0">&</div>
-<div class="person a-right"><div class="frame-wrap"><img class="photo" src="groom-pink.jpg"><img class="frame" src="bunga-pink2.jpg"></div>
+<div class="person a-right"><div class="frame-wrap"><img class="photo parallax" src="groom-pink.jpg"><svg viewBox="0 0 100 140" preserveAspectRatio="none"><path d="M2,138 L2,50 A48,48 0 0 1 98,50 L98,138"/></svg><img class="frame" src="bunga-pink2.jpg"></div>
 <div class="name">Arshaka Pradana Wijaya</div><p>Putra Kedua Dari<br>Bapak Bima Wijaya & Ibu Ratna Pradana</p><span class="ig">@arshaka.pradana</span></div></div>
 <div class="section">
 <p class="label">Save The Date</p><h3 class="a-up" style="margin-top:10px">Sabtu, 20 Juni 2027</h3>
@@ -131,8 +139,8 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.92);border:1px sol
 <div class="section" style="padding-bottom:64px"><p class="label">Thank You</p>
 <h3 class="script a-zoom" style="font-size:54px;color:#B76E79">Terima Kasih</h3>
 <p class="a-up" style="margin-top:16px">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak / Ibu / Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
-<div class="frame-wrap small a-up" style="margin-top:10px"><img class="photo" src="cover-pink.jpg"><img class="frame" src="bunga-pink2.jpg"></div>
-<p class="script" style="font-size:40px;color:#B76E79">Kayla & Arshaka</p>
+<div class="a-up"><div class="frame-wrap small" style="margin-top:16px"><img class="photo parallax" src="cover-pink.jpg"><svg viewBox="0 0 100 140" preserveAspectRatio="none"><path d="M2,138 L2,50 A48,48 0 0 1 98,50 L98,138"/></svg><img class="frame" src="bunga-pink2.jpg"></div></div>
+<p class="script" style="font-size:40px;color:#B76E79;margin-top:16px">Kayla & Arshaka</p>
 <p style="font-size:11px;color:#B08A8F">#KaylaArshakaForever</p>
 <p style="font-size:11px;color:#B08A8F;margin-top:20px">Undangan Website by undangandigital.id</p></div>
 <script>
@@ -142,6 +150,7 @@ bg.addEventListener('playing',()=>setTimeout(()=>poster.classList.add('hide'),40
 bg.load();playBg();addEventListener('load',playBg);
 document.addEventListener('touchstart',playBg,{passive:true});document.addEventListener('click',playBg);
 setInterval(()=>{if(bg.paused)playBg()},2000);
+addEventListener('scroll',()=>{document.querySelectorAll('.parallax').forEach(el=>{let r=el.parentElement.getBoundingClientRect(),off=(r.top+r.height/2-innerHeight/2)*-.03;el.style.translate='0 '+off+'px'})},{passive:true});
 function startObserver(){obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.a-up,.a-left,.a-right,.a-zoom').forEach(e=>obs.observe(e))}
 function bukaUndangan(){cover.classList.add('hide');document.body.classList.remove('locked');scrollTo(0,0);playBg();lagu.play().catch(()=>{});musicBtn.innerText='⏸️';playing=true;setTimeout(startObserver,400)}
 function copyGift(t,n){navigator.clipboard.writeText(t).then(()=>alert(n+' udah ke-copy!')).catch(()=>alert(t))}
