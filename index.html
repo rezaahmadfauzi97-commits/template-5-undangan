@@ -33,13 +33,15 @@ img{display:block;max-width:100%}
 .frame-wrap .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;mix-blend-mode:multiply;pointer-events:none;z-index:5}
 .frame-wrap svg{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);z-index:4;pointer-events:none}
 .frame-wrap svg path{fill:none;stroke:rgba(198,161,91,.85);stroke-width:1.2;stroke-dasharray:1200;stroke-dashoffset:1200}
-.show .frame-wrap svg path,#cover .frame-wrap svg path{animation:draw 3.2s ease forwards .4s}
+.show .frame-wrap svg path{animation:draw 3.2s ease forwards .4s}
+#cover .frame-wrap svg path{animation:draw 4s ease forwards 1.8s}
 @keyframes draw{to{stroke-dashoffset:0}}
 .frame-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;z-index:3;pointer-events:none}
-.show .frame-wrap:after,#cover .frame-wrap:after{animation:shine 2.6s ease 1.2s both}
+.show .frame-wrap:after{animation:shine 2.6s ease 1.2s both}
+#cover .frame-wrap:after{animation:shine 2.6s ease 2.6s both}
 @keyframes shine{to{background-position:-120% 0}}
 .guest-box{position:relative;width:100%;margin-top:-34px;z-index:6}
-.seal{width:64px;height:64px;margin:0 auto -32px;position:relative;z-index:7;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D8B4BC,#B76E79 70%);border:2px solid #E9D8B4;box-shadow:0 10px 24px rgba(183,110,121,.4),inset 0 0 0 4px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;color:#FFF7F0;font-family:'Playfair Display',serif;font-size:19px;letter-spacing:1px;animation:sealIn 1.4s cubic-bezier(.22,1,.36,1) 1.6s both}
+.seal{width:64px;height:64px;margin:0 auto -32px;position:relative;z-index:7;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D8B4BC,#B76E79 70%);border:2px solid #E9D8B4;box-shadow:0 10px 24px rgba(183,110,121,.4),inset 0 0 0 4px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;color:#FFF7F0;font-family:'Playfair Display',serif;font-size:19px;letter-spacing:1px;animation:sealIn 1.4s cubic-bezier(.22,1,.36,1) 2.6s both}
 @keyframes sealIn{from{opacity:0;transform:scale(1.6) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(-6deg)}}
 .guest-card{position:relative;background:linear-gradient(180deg,rgba(255,253,250,.92),rgba(255,246,242,.85));backdrop-filter:blur(10px);border:1px solid rgba(198,161,91,.55);outline:1px solid rgba(198,161,91,.35);outline-offset:-7px;border-radius:24px;padding:46px 24px 22px;box-shadow:0 18px 40px rgba(74,52,59,.14)}
 .guest-card:before{content:"✿";position:absolute;top:12px;left:16px;color:#C6A15B;font-size:13px}
@@ -93,9 +95,9 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.92);border:1px sol
 @keyframes left{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:none}}
 @keyframes right{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:none}}
 @keyframes zoom{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-.anim-up{animation:up 1.6s both}.d1{animation-delay:.2s}.d2{animation-delay:.6s}.d3{animation-delay:1s}.d4{animation-delay:1.4s}
+.anim-up{animation:up 2.4s both}.d1{animation-delay:.3s}.d2{animation-delay:.9s}.d3{animation-delay:1.5s}.d4{animation-delay:2.3s}
 .a-up,.a-left,.a-right,.a-zoom{opacity:0}
-.a-up.show{animation:up 1.2s both}.a-left.show{animation:left 1.2s both}.a-right.show{animation:right 1.2s both}.a-zoom.show{animation:zoom 1.2s both}
+.a-up.show{animation:up 1.6s both}.a-left.show{animation:left 1.6s both}.a-right.show{animation:right 1.6s both}.a-zoom.show{animation:zoom 1.6s both}
 </style></head>
 <body class="locked">
 <video id="bgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" src="video-pink.mp4?v=5"></video>
