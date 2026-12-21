@@ -24,7 +24,7 @@ img{display:block;max-width:100%}
 #cover{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:1.4s cubic-bezier(.22,1,.36,1)}
 #cover.hide{transform:translateX(-50%) translateY(-100%);opacity:0;pointer-events:none}
 .frame-wrap{position:relative;height:540px;width:92%;margin:auto;overflow:hidden;border-radius:999px 999px 28px 28px;box-shadow:0 24px 50px rgba(183,110,121,.18)}
-.frame-wrap.small{height:450px}
+.frame-wrap.small{height:430px}
 .frame-wrap .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;animation:kenburns 14s ease-in-out infinite alternate;will-change:transform}
 @keyframes kenburns{from{scale:1.02}to{scale:1.09}}
 .frame-wrap .frame{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;mix-blend-mode:multiply;pointer-events:none;z-index:5}
@@ -35,7 +35,19 @@ img{display:block;max-width:100%}
 .frame-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;z-index:3;pointer-events:none}
 .show .frame-wrap:after,#cover .frame-wrap:after{animation:shine 2.6s ease 1.2s both}
 @keyframes shine{to{background-position:-120% 0}}
-.cover-btn,.copy-btn{background:#B76E79;color:#fff;border:0;border-radius:100px;padding:14px 28px;font-weight:700;width:100%;margin-top:18px;cursor:pointer}
+.guest-box{position:relative;width:100%;margin-top:-34px;z-index:6}
+.seal{width:64px;height:64px;margin:0 auto -32px;position:relative;z-index:7;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D8B4BC,#B76E79 70%);border:2px solid #E9D8B4;box-shadow:0 10px 24px rgba(183,110,121,.4),inset 0 0 0 4px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;color:#FFF7F0;font-family:'Playfair Display',serif;font-size:19px;letter-spacing:1px;animation:sealIn 1.4s cubic-bezier(.22,1,.36,1) 1.6s both}
+@keyframes sealIn{from{opacity:0;transform:scale(1.6) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(-6deg)}}
+.guest-card{background:rgba(255,255,255,.72);backdrop-filter:blur(10px);border:1px solid rgba(198,161,91,.45);border-radius:24px;padding:44px 20px 20px;box-shadow:0 18px 40px rgba(74,52,59,.12)}
+.guest-card .to{font-size:10px;letter-spacing:3px;color:#B08A8F;font-weight:700}
+.guest-card .yth{font-size:11px;color:#7A656B;margin-top:8px}
+#toNameCover{display:block;font-family:'Playfair Display',serif;font-size:22px;color:#4A343B;margin-top:4px}
+.guest-line{width:54px;height:1px;background:#C6A15B;margin:14px auto 0;position:relative}
+.guest-line:after{content:"✿";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:transparent;padding:0 6px;font-size:11px;color:#B76E79}
+.cover-btn{position:relative;overflow:hidden;background:linear-gradient(135deg,#C98A9B,#B76E79);color:#fff;border:0;border-radius:100px;padding:15px 28px;font-weight:700;letter-spacing:2px;font-size:12px;width:100%;margin-top:18px;cursor:pointer;box-shadow:0 14px 30px rgba(183,110,121,.4)}
+.cover-btn:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);background-size:250% 100%;animation:btnShine 2.8s ease infinite}
+@keyframes btnShine{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
+.copy-btn{background:#B76E79;color:#fff;border:0;border-radius:100px;padding:14px 28px;font-weight:700;width:100%;margin-top:18px;cursor:pointer}
 .section{padding:44px 24px}.section p{font-size:13px;line-height:1.8;color:#7A656B}
 .section h3{font-family:'Playfair Display',serif;font-size:32px;color:#4A343B}
 .divider{width:60px;height:1px;background:#C9A6AC;margin:18px auto;position:relative}
@@ -71,13 +83,13 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.92);border:1px sol
 .wish{background:rgba(255,255,255,.9);border:1px solid #EFD2DA;border-radius:18px;padding:14px;margin-bottom:10px;text-align:left}
 .wish b{color:#4A343B}.wish p{font-size:13px;color:#7A656B}.wish small{color:#B08A8F}
 .music{position:fixed;right:14px;bottom:20px;z-index:998;width:46px;height:46px;border-radius:50%;background:#B76E79;color:#fff;border:0}
-@keyframes up{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
-@keyframes left{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
-@keyframes right{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
-@keyframes zoom{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
-.anim-up{animation:up 1.8s both}.d1{animation-delay:.2s}.d2{animation-delay:.6s}.d3{animation-delay:1s}.d4{animation-delay:1.4s}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes left{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:none}}
+@keyframes right{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.anim-up{animation:up 1.6s both}.d1{animation-delay:.2s}.d2{animation-delay:.6s}.d3{animation-delay:1s}.d4{animation-delay:1.4s}
 .a-up,.a-left,.a-right,.a-zoom{opacity:0}
-.a-up.show{animation:up 1.6s both}.a-left.show{animation:left 1.6s both}.a-right.show{animation:right 1.6s both}.a-zoom.show{animation:zoom 1.6s both}
+.a-up.show{animation:up 1.2s both}.a-left.show{animation:left 1.2s both}.a-right.show{animation:right 1.2s both}.a-zoom.show{animation:zoom 1.2s both}
 </style></head>
 <body class="locked">
 <video id="bgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" src="video-pink.mp4?v=5"></video>
@@ -88,10 +100,15 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.92);border:1px sol
 <p class="label anim-up d1">The Wedding Of</p>
 <h1 class="script anim-up d2" style="font-size:54px;color:#B76E79;margin:10px 0 14px">Kayla & Arshaka</h1>
 <div class="frame-wrap small anim-up d3"><img class="photo" src="cover-pink.jpg"><svg viewBox="0 0 100 140" preserveAspectRatio="none"><path d="M2,138 L2,50 A48,48 0 0 1 98,50 L98,138"/></svg><img class="frame" src="bunga-pink2.jpg"></div>
-<div class="anim-up d4" style="width:100%;margin-top:16px">
-<p style="font-size:11px;color:#7A656B">Yth. Bapak / Ibu / Saudara/i</p>
-<b id="toNameCover" style="font-family:'Playfair Display',serif;font-size:18px;color:#4A343B">Tamu Undangan</b>
-<button class="cover-btn" onclick="bukaUndangan()">BUKA UNDANGAN</button></div></div>
+<div class="guest-box anim-up d4">
+<div class="seal">K&amp;A</div>
+<div class="guest-card">
+<p class="to">KEPADA YTH.</p>
+<p class="yth">Bapak / Ibu / Saudara/i</p>
+<b id="toNameCover">Tamu Undangan</b>
+<div class="guest-line"></div>
+<button class="cover-btn" onclick="bukaUndangan()">✉&nbsp; BUKA UNDANGAN</button>
+</div></div></div>
 <div class="section" style="padding-top:56px">
 <p class="label">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
 <h2 class="script a-zoom" style="font-size:60px;color:#B76E79;margin-top:12px">Kayla<br>& Arshaka</h2>
@@ -151,7 +168,7 @@ bg.load();playBg();addEventListener('load',playBg);
 document.addEventListener('touchstart',playBg,{passive:true});document.addEventListener('click',playBg);
 setInterval(()=>{if(bg.paused)playBg()},2000);
 addEventListener('scroll',()=>{document.querySelectorAll('.parallax').forEach(el=>{let r=el.parentElement.getBoundingClientRect(),off=(r.top+r.height/2-innerHeight/2)*-.03;el.style.translate='0 '+off+'px'})},{passive:true});
-function startObserver(){obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.a-up,.a-left,.a-right,.a-zoom').forEach(e=>obs.observe(e))}
+function startObserver(){obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}}),{threshold:.05});document.querySelectorAll('.a-up,.a-left,.a-right,.a-zoom').forEach(e=>obs.observe(e))}
 function bukaUndangan(){cover.classList.add('hide');document.body.classList.remove('locked');scrollTo(0,0);playBg();lagu.play().catch(()=>{});musicBtn.innerText='⏸️';playing=true;setTimeout(startObserver,400)}
 function copyGift(t,n){navigator.clipboard.writeText(t).then(()=>alert(n+' udah ke-copy!')).catch(()=>alert(t))}
 function kirimRSVP(){let n=nama.value.trim()||'Tamu',u=ucapan.value.trim();if(!u)return alert('Isi ucapan dulu ya!');let d=document.createElement('div');d.className='wish';d.innerHTML='<b>'+n+'</b><small> • Baru aja</small><p>'+u.replace(/</g,'&lt;')+'</p>';wishList.prepend(d);wishCount.innerText=+wishCount.innerText+1;alert('Makasih '+n+'!');ucapan.value=''}
