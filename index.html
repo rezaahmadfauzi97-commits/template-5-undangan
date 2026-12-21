@@ -2,7 +2,7 @@
 <html lang="id"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Kayla & Arshaka - Pink Floral Wedding</title>
+<title>Kayla & Arshaka - Blush Blossom</title>
 <meta property="og:title" content="Kayla & Arshaka - The Wedding">
 <meta property="og:description" content="Sabtu, 20 Juni 2027">
 <meta property="og:image" content="cover-pink.jpg">
@@ -12,8 +12,8 @@
 html{background:#F7DCE3;overflow-x:hidden;scroll-behavior:smooth}
 body{font-family:Inter,sans-serif;background:transparent;color:#5B3A44;text-align:center;max-width:430px;margin:auto;overflow-x:hidden;position:relative}
 body.locked{overflow:hidden;position:fixed;left:50%;transform:translateX(-50%);width:100%;height:100%}
-body.locked>div:not(#bgOverlay):not(#cover){visibility:hidden}
-body>div:not(#bgOverlay):not(#cover){position:relative;z-index:3}
+body.locked>div:not(#bgOverlay):not(#cover):not(#petals){visibility:hidden}
+body>div:not(#bgOverlay):not(#cover):not(#petals){position:relative;z-index:3}
 img{display:block;max-width:100%}
 .script{font-family:'Pinyon Script',cursive;font-weight:400}
 .label{font-size:10px;letter-spacing:4px;font-weight:700;color:#C98A9B;text-transform:uppercase}
@@ -21,17 +21,22 @@ img{display:block;max-width:100%}
 #posterImg{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100vw;max-width:430px;height:100dvh;object-fit:cover;z-index:1;transition:opacity 1.2s}
 #posterImg.hide{opacity:0}
 #bgOverlay{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100vw;max-width:430px;height:100dvh;z-index:2;background:linear-gradient(rgba(255,247,249,.25),rgba(255,240,244,.45),rgba(255,247,249,.55))}
+#petals{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100vw;max-width:430px;height:100dvh;z-index:4;pointer-events:none;overflow:hidden}
+#petals span{position:absolute;top:-30px;background:radial-gradient(circle at 30% 30%,#FFD9E2,#F2A9BC);border-radius:80% 0 80% 0;opacity:.75;animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-30px) translateX(0) rotate(0)}100%{transform:translateY(110dvh) translateX(60px) rotate(340deg)}}
 #cover{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px;transition:1.4s cubic-bezier(.22,1,.36,1)}
 #cover.hide{transform:translateX(-50%) translateY(-100%);opacity:0;pointer-events:none}
-.arch{width:100%;border:1px solid #E3B7C2;border-radius:999px 999px 24px 24px;padding:10px;background:rgba(255,255,255,.65)}
-.arch img{width:100%;height:330px;object-fit:cover;border-radius:999px 999px 18px 18px}
+.arch{position:relative;width:100%;border:1px solid #E3B7C2;border-radius:999px 999px 24px 24px;padding:10px;background:rgba(255,255,255,.65)}
+.arch>img{width:100%;height:330px;object-fit:cover;border-radius:999px 999px 18px 18px}
+.arch .garland{height:372px;top:-14px}
 .cover-btn,.copy-btn{background:#B76E79;color:#fff;border:0;border-radius:100px;padding:14px 28px;font-weight:700;width:100%;margin-top:18px;cursor:pointer}
 .section{padding:44px 24px}.section p{font-size:13px;line-height:1.8;color:#8A5A67}
 .section h3{font-family:'Playfair Display',serif;font-size:32px;color:#7A4453}
-.card{position:relative;border:1px solid #E3B7C2;outline:1px solid rgba(227,183,194,.6);outline-offset:6px;background:#FFFDFE;border-radius:32px;padding:18px 16px 24px;margin:34px 6px;box-shadow:0 16px 40px rgba(183,110,121,.16)}
-.photo-wrap{position:relative;padding-top:64px}
-.photo-wrap>img{width:100%;height:360px;object-fit:cover;object-position:center 18%;border-radius:26px;border:4px solid #F7DCE3}
-.garland{position:absolute;z-index:5;top:-6px;left:50%;transform:translateX(-50%);width:116%;max-width:none;height:150px;object-fit:cover;object-position:center 14%;mix-blend-mode:multiply;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
+.floral-divider{width:78%;height:64px;object-fit:cover;object-position:center 10%;mix-blend-mode:multiply;margin:6px auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.card{position:relative;border:1px solid #E3B7C2;outline:1px solid rgba(227,183,194,.6);outline-offset:6px;background:#FFFDFE;border-radius:32px;padding:22px 18px;margin:34px 6px;box-shadow:0 16px 40px rgba(183,110,121,.16)}
+.photo-wrap{position:relative}
+.photo-wrap>img{width:100%;height:400px;object-fit:cover;object-position:center 18%;border-radius:999px 999px 20px 20px;border:4px solid #F7DCE3}
+.garland{position:absolute;z-index:5;top:-18px;left:50%;transform:translateX(-50%);width:108%;max-width:none;height:440px;object-fit:fill;mix-blend-mode:multiply;pointer-events:none}
 .card .name{font-family:'Pinyon Script',cursive;font-size:42px;margin:18px 0 6px;color:#B76E79}
 .card p{font-size:12px;line-height:1.7;color:#8A5A67}
 .ig{display:inline-block;background:#B76E79;color:#fff;font-size:11px;font-weight:700;padding:7px 16px;border-radius:100px;margin-top:12px}
@@ -39,9 +44,12 @@ img{display:block;max-width:100%}
 .count div{background:rgba(255,255,255,.85);border:1px solid #EFD2DA;border-radius:18px;padding:14px 0}
 .count b{font-family:'Playfair Display',serif;font-size:28px;display:block;color:#B76E79}
 .count span{font-size:9px;letter-spacing:2px;color:#C98A9B;font-weight:700}
-.btn,.btn-outline{display:inline-block;padding:12px 28px;border-radius:100px;font-weight:700;font-size:12px;text-decoration:none}
+.btn,.btn-outline{display:inline-block;padding:12px 28px;border-radius:100px;font-weight:700;font-size:12px;text-decoration:none;position:relative;z-index:2}
 .btn{background:#B76E79;color:#fff}.btn-outline{border:1px solid #B76E79;color:#B76E79;margin-top:16px}
-.event,.gift{background:rgba(255,255,255,.85);border:1px solid #EFD2DA;border-radius:28px;padding:26px 20px;margin:16px 0}
+.event,.gift{position:relative;overflow:hidden;background:rgba(255,255,255,.88);border:1px solid #EFD2DA;border-radius:28px;padding:26px 20px;margin:16px 0}
+.event:before,.gift:before{content:"";position:absolute;top:-42px;right:-42px;width:150px;height:150px;border-radius:50%;background:url('bunga-pink.jpg?v=2') center 12%/cover;mix-blend-mode:multiply;opacity:.85;-webkit-mask-image:radial-gradient(circle,#000 45%,transparent 72%);mask-image:radial-gradient(circle,#000 45%,transparent 72%)}
+.event:after,.gift:after{content:"";position:absolute;bottom:-42px;left:-42px;width:120px;height:120px;border-radius:50%;background:url('bunga-pink.jpg?v=2') center 88%/cover;mix-blend-mode:multiply;opacity:.7;-webkit-mask-image:radial-gradient(circle,#000 45%,transparent 72%);mask-image:radial-gradient(circle,#000 45%,transparent 72%)}
+.event>* ,.gift>*{position:relative;z-index:2}
 .event .title{font-family:'Pinyon Script',cursive;font-size:48px;color:#B76E79}
 .event .place{font-family:'Playfair Display',serif;font-size:18px;margin-top:14px;color:#7A4453}
 .event .date{font-size:12px;font-weight:700;letter-spacing:2px;margin-top:10px}
@@ -59,7 +67,6 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.92);border:1px sol
 .wish{background:rgba(255,255,255,.9);border:1px solid #EFD2DA;border-radius:18px;padding:14px;margin-bottom:10px;text-align:left}
 .wish p{font-size:13px;color:#8A5A67}.wish small{color:#C98A9B}
 .music{position:fixed;right:14px;bottom:20px;z-index:998;width:46px;height:46px;border-radius:50%;background:#B76E79;color:#fff;border:0}
-.divider{width:60px;height:1px;background:#D9A0B0;margin:18px auto}
 @keyframes up{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
 @keyframes left{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
 @keyframes right{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
@@ -70,35 +77,32 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.92);border:1px sol
 </style></head>
 <body class="locked">
 <video id="bgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" src="video-pink.mp4?v=5"></video>
-<img id="posterImg" src="cover-pink.jpg"><div id="bgOverlay"></div>
+<img id="posterImg" src="cover-pink.jpg"><div id="bgOverlay"></div><div id="petals"></div>
 <button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
 <audio id="lagu" loop src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
-
 <div id="cover">
 <p class="label anim-up d1">The Wedding Of</p>
 <h1 class="script anim-up d2" style="font-size:56px;color:#B76E79;margin:12px 0 18px">Kayla & Arshaka</h1>
-<div class="arch anim-up d3"><img src="cover-pink.jpg"></div>
+<div class="arch anim-up d3"><img src="cover-pink.jpg"><img class="garland" src="bunga-pink.jpg?v=2"></div>
 <div class="anim-up d4" style="width:100%;margin-top:18px">
 <p style="font-size:11px;color:#8A5A67">Yth. Bapak / Ibu / Saudara/i</p>
 <b id="toNameCover" style="font-family:'Playfair Display',serif;font-size:18px;color:#7A4453">Tamu Undangan</b>
 <button class="cover-btn" onclick="bukaUndangan()">BUKA UNDANGAN</button></div></div>
-
 <div class="section" style="padding-top:56px">
 <p class="label">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
 <h2 class="script a-zoom" style="font-size:60px;color:#B76E79;margin-top:12px">Kayla<br>& Arshaka</h2>
-<div class="divider"></div>
+<img class="floral-divider" src="bunga-pink.jpg?v=2">
 <p class="a-up" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#7A4453">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
 <p class="label" style="margin-top:14px">Q.S. Ar-Rum : 21</p>
 <p class="a-up" style="margin-top:20px">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p></div>
-
 <div style="padding:0 24px">
-<div class="card a-left"><div class="photo-wrap"><img class="garland" src="bunga-pink.JPG"><img src="bride-pink.jpg"></div>
+<div class="card a-left"><div class="photo-wrap"><img src="bride-pink.jpg"><img class="garland" src="bunga-pink.jpg?v=2"></div>
 <div class="name">Kayla Zahra Prameswari</div><p>Putri Pertama Dari<br>Bapak Rizky Prameswara & Ibu Nadia Zahra</p><span class="ig">@kayla.zahra</span></div>
 <div class="script a-zoom" style="font-size:44px;color:#C98A9B">&</div>
-<div class="card a-right"><div class="photo-wrap"><img class="garland" src="bunga-pink.JPG"><img src="groom-pink.jpg"></div>
+<div class="card a-right"><div class="photo-wrap"><img src="groom-pink.jpg"><img class="garland" src="bunga-pink.jpg?v=2"></div>
 <div class="name">Arshaka Pradana Wijaya</div><p>Putra Kedua Dari<br>Bapak Bima Wijaya & Ibu Ratna Pradana</p><span class="ig">@arshaka.pradana</span></div></div>
-
 <div class="section">
+<img class="floral-divider" src="bunga-pink.jpg?v=2">
 <p class="label">Save The Date</p><h3 class="a-up" style="margin-top:10px">Sabtu, 20 Juni 2027</h3>
 <div class="count a-zoom"><div><b id="d">00</b><span>HARI</span></div><div><b id="h">00</b><span>JAM</span></div><div><b id="m">00</b><span>MENIT</span></div><div><b id="s">00</b><span>DETIK</span></div></div>
 <a class="btn" href="#" onclick="alert('Tanggal tersimpan!');return false">SIMPAN TANGGAL</a>
@@ -107,22 +111,19 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.92);border:1px sol
 <p class="label" style="margin-top:28px">Dresscode</p><h3 style="font-size:26px;margin-top:8px">Blush Pink Palette</h3>
 <div class="dots"><span style="background:#B76E79"></span><span style="background:#E8B4B8"></span><span style="background:#F7DCE3"></span><span style="background:#fff"></span></div>
 <p>Rose Gold • Blush Pink • Pink Muda • Putih</p></div>
-
-<div class="section"><p class="label">Our Journey</p><h3 class="script a-zoom" style="font-size:52px;color:#B76E79">Love Story</h3>
+<div class="section"><img class="floral-divider" src="bunga-pink.jpg?v=2"><p class="label">Our Journey</p><h3 class="script a-zoom" style="font-size:52px;color:#B76E79">Love Story</h3>
 <div class="story">
 <div class="story-item a-left"><img src="gallery1-pink.jpg"><small>CHAPTER 01</small><h4>Pertama Bertemu</h4><p>Berawal dari pertemuan sederhana, dua hati yang awalnya asing perlahan menemukan rasa nyaman yang sama.</p></div>
 <div class="story-item a-right"><img src="gallery3-pink.jpg"><small>CHAPTER 02</small><h4>Jatuh Cinta</h4><p>Hari demi hari, tawa dan cerita membuat kami yakin bahwa kebersamaan ini bukan sekadar kebetulan.</p></div>
 <div class="story-item a-left"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800"><small>CHAPTER 03</small><h4>Menuju Halal</h4><p>Dengan doa dan restu keluarga, kami memutuskan melangkah ke jenjang yang lebih serius, menuju pernikahan.</p></div>
 </div></div>
-
-<div class="section" style="padding-bottom:20px"><p class="label">Our Moments</p><h3 class="script a-zoom" style="font-size:52px;color:#B76E79">Our Gallery</h3></div>
+<div class="section" style="padding-bottom:20px"><img class="floral-divider" src="bunga-pink.jpg?v=2"><p class="label">Our Moments</p><h3 class="script a-zoom" style="font-size:52px;color:#B76E79">Our Gallery</h3></div>
 <div class="gallery">
 <img class="a-left" src="gallery1-pink.jpg"><img class="a-right" src="gallery3-pink.jpg"><img class="a-left" src="gallery4-pink.jpg">
 <img class="a-right" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800">
 <img class="a-left" src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800">
 <img class="a-right" src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=800"></div>
-
-<div class="section"><p class="label">RSVP & Wishes</p><h3 class="script a-up" style="font-size:48px;color:#B76E79">Konfirmasi Kehadiran</h3>
+<div class="section"><img class="floral-divider" src="bunga-pink.jpg?v=2"><p class="label">RSVP & Wishes</p><h3 class="script a-up" style="font-size:48px;color:#B76E79">Konfirmasi Kehadiran</h3>
 <p style="margin:10px 0 20px">Mohon konfirmasi kehadiran Bapak/Ibu/Saudara/i melalui form berikut.</p>
 <div class="a-up" style="text-align:left">
 <input id="nama" placeholder="Nama"><textarea id="ucapan" rows="3" placeholder="Ucapan"></textarea>
@@ -130,22 +131,20 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.92);border:1px sol
 <button class="copy-btn" onclick="kirimRSVP()">KIRIM</button>
 <div id="wishList" style="margin-top:18px"><div class="wish"><b>Titi</b><small> • Baru aja</small><p>Selamat ya! Semoga langgeng!</p></div><div class="wish"><b>Koji</b><small> • Baru aja</small><p>Selamat menempuh hidup baru! Congrats!</p></div></div>
 <p style="font-size:11px;text-align:center"><span id="wishCount">2</span> Ucapan Masuk</p></div></div>
-
-<div class="section"><p class="label">Wedding Gift</p><h3 class="script a-up" style="font-size:48px;color:#B76E79">Tanda Kasih</h3>
+<div class="section"><img class="floral-divider" src="bunga-pink.jpg?v=2"><p class="label">Wedding Gift</p><h3 class="script a-up" style="font-size:48px;color:#B76E79">Tanda Kasih</h3>
 <div class="gift a-left"><b>Rekening Mempelai Wanita</b><p>BCA<br><b style="font-size:22px;color:#B76E79">123 456 7890</b><br>a.n Kayla Zahra Prameswari</p><button class="copy-btn" onclick="copyGift('1234567890','Rek Kayla')">SALIN</button></div>
 <div class="gift a-right"><b>Rekening Mempelai Pria</b><p>BCA<br><b style="font-size:22px;color:#B76E79">987 654 3210</b><br>a.n Arshaka Pradana Wijaya</p><button class="copy-btn" onclick="copyGift('9876543210','Rek Arshaka')">SALIN</button></div>
 <div class="gift a-up"><b>Kirim Hadiah Fisik</b><p>Jl. Dago Pakar No. 12, Dago, Coblong, Kota Bandung 40135</p><button class="copy-btn" onclick="copyGift('Jl. Dago Pakar No. 12, Dago, Bandung 40135','Alamat')">SALIN</button></div></div>
-
 <div class="section" style="padding-bottom:64px"><p class="label">Thank You</p>
 <h3 class="script a-zoom" style="font-size:54px;color:#B76E79">Terima Kasih</h3>
 <p class="a-up" style="margin-top:16px">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak / Ibu / Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
-<div class="arch a-up" style="margin-top:24px"><img src="cover-pink.jpg" style="height:280px"></div>
+<div class="arch a-up" style="margin-top:24px"><img src="cover-pink.jpg" style="height:280px"><img class="garland" src="bunga-pink.jpg?v=2" style="height:322px"></div>
 <p class="script" style="font-size:40px;color:#B76E79;margin-top:16px">Kayla & Arshaka</p>
 <p style="font-size:11px;color:#C98A9B">#KaylaArshakaForever</p>
 <p style="font-size:11px;color:#C98A9B;margin-top:20px">Undangan Website by undangandigital.id</p></div>
-
 <script>
 let playing=false,obs;const bg=document.getElementById('bgVideo'),poster=document.getElementById('posterImg');
+for(let i=0;i<18;i++){let s=document.createElement('span'),z=8+Math.random()*12;s.style.width=z+'px';s.style.height=z+'px';s.style.left=Math.random()*100+'%';s.style.animationDuration=9+Math.random()*9+'s';s.style.animationDelay=-Math.random()*14+'s';petals.appendChild(s)}
 function playBg(){bg.muted=true;bg.playbackRate=.7;const p=bg.play();if(p)p.catch(()=>{})}
 bg.addEventListener('playing',()=>setTimeout(()=>poster.classList.add('hide'),400));
 bg.load();playBg();addEventListener('load',playBg);
