@@ -32,8 +32,6 @@ img{display:block;max-width:100%}
 .cover-label:before,.cover-label:after{content:"";width:38px;height:1px;background:linear-gradient(90deg,transparent,#C6A15B)}
 .cover-label:after{background:linear-gradient(90deg,#C6A15B,transparent)}
 #bgVideo{position:fixed;top:0;left:50%;transform:translateX(-50%) scale(1.15);width:100vw;max-width:430px;height:100dvh;object-fit:cover;z-index:0;filter:saturate(.6) brightness(1.1)}
-#posterImg{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100vw;max-width:430px;height:100dvh;object-fit:cover;z-index:1;transition:opacity 1.2s;filter:saturate(.7) brightness(1.08)}
-#posterImg.hide{opacity:0}
 #bgOverlay{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100vw;max-width:430px;height:100dvh;z-index:2;background:linear-gradient(rgba(255,250,246,.55),rgba(255,246,242,.68),rgba(255,250,246,.78))}
 #cover{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:1.4s cubic-bezier(.22,1,.36,1)}
 #cover.hide{transform:translateX(-50%) translateY(-100%);opacity:0;pointer-events:none}
@@ -101,7 +99,7 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.92);border:1px sol
 </style></head>
 <body class="locked">
 <video id="bgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" src="video-pink.mp4?v=5"></video>
-<img id="posterImg" src="bunga-pink.jpg"><div id="bgOverlay"></div>
+<div id="bgOverlay"></div>
 <button class="music" id="musicBtn" onclick="toggleMusic()">🎵</button>
 <audio id="lagu" loop src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3"></audio>
 <div id="cover">
@@ -168,9 +166,8 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.92);border:1px sol
 <p style="font-size:11px;color:#B08A8F">#KaylaArshakaForever</p>
 <p style="font-size:11px;color:#B08A8F;margin-top:20px">Undangan Website by undangandigital.id</p></div>
 <script>
-let playing=false,obs;const bg=document.getElementById('bgVideo'),poster=document.getElementById('posterImg');
+let playing=false,obs;const bg=document.getElementById('bgVideo');
 function playBg(){bg.muted=true;bg.playbackRate=.7;const p=bg.play();if(p)p.catch(()=>{})}
-bg.addEventListener('playing',()=>setTimeout(()=>poster.classList.add('hide'),400));
 bg.load();playBg();addEventListener('load',playBg);
 document.addEventListener('touchstart',playBg,{passive:true});document.addEventListener('click',playBg);
 setInterval(()=>{if(bg.paused)playBg()},2000);
