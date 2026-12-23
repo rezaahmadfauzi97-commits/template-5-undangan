@@ -161,6 +161,7 @@ input,select,textarea{width:100%;background:rgba(255,255,255,.92);border:1px sol
 <div class="a-up" style="text-align:left">
 <input id="nama" placeholder="Nama"><textarea id="ucapan" rows="3" placeholder="Ucapan"></textarea>
 <select id="hadir"><option>Hadir - Konfirmasi Kehadiran</option><option>InsyaAllah Hadir</option><option>Maaf, Tidak Bisa Hadir</option></select>
+<select id="jumlah"><option value="1">1 Orang</option><option value="2">2 Orang</option><option value="3">3 Orang</option><option value="4">4 Orang</option><option value="5">5 Orang</option></select>
 <button class="copy-btn" onclick="kirimRSVP()">KIRIM</button>
 <div id="wishList" style="margin-top:18px"><div class="wish"><b>Titi</b><small> • Baru aja</small><p>Selamat ya! Semoga langgeng!</p></div><div class="wish"><b>Koji</b><small> • Baru aja</small><p>Selamat menempuh hidup baru! Congrats!</p></div></div>
 <p style="font-size:11px;text-align:center"><span id="wishCount">2</span> Ucapan Masuk</p></div></div>
@@ -186,7 +187,41 @@ addEventListener('scroll',()=>{document.querySelectorAll('.parallax').forEach(el
 function startObserver(){obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}}),{threshold:.05});document.querySelectorAll('.a-up,.a-left,.a-right,.a-zoom').forEach(e=>obs.observe(e))}
 function bukaUndangan(){cover.classList.add('hide');document.body.classList.remove('locked');musicBtn.classList.add('show');scrollTo(0,0);playBg();lagu.play().catch(()=>{});musicBtn.innerText='⏸️';playing=true;setTimeout(startObserver,400)}
 function copyGift(t,n){navigator.clipboard.writeText(t).then(()=>alert(n+' udah ke-copy!')).catch(()=>alert(t))}
-function kirimRSVP(){let n=nama.value.trim()||'Tamu',u=ucapan.value.trim();if(!u)return alert('Isi ucapan dulu ya!');let d=document.createElement('div');d.className='wish';d.innerHTML='<b>'+n+'</b><small> • Baru aja</small><p>'+u.replace(/</g,'&lt;')+'</p>';wishList.prepend(d);wishCount.innerText=+wishCount.innerText+1;alert('Makasih '+n+'!');ucapan.value=''}
+const RSVP_URL='https://script.google.com/macros/s/AKfycbzgduNICFs_zMuH61Q0NpWl3uj9kvb29V99O5MBuTsq3B3_OFRAaXp9I0RcBA6DTFkz/exec';
+const SLUG='demo-bv05';
+function tampilkanUcapan(n,h,j,p,prepend){
+  const d=document.createElement('div');
+  d.className='wish';
+  d.innerHTML='<b></b><small></small><p></p>';
+  d.querySelector('b').textContent=n;
+  d.querySelector('small').textContent=' • '+(h||'Baru aja')+(j?' • '+j+' Orang':'');
+  d.querySelector('p').textContent=p;
+  if(prepend)wishList.prepend(d);else wishList.append(d);
+}
+function hitungUcapan(){wishCount.innerText=document.querySelectorAll('#wishList .wish').length}
+async function kirimRSVP(){
+  const n=nama.value.trim()||'Tamu',u=ucapan.value.trim(),h=hadir.value,j=jumlah.value;
+  if(!u)return alert('Isi ucapan dulu ya!');
+  try{
+    await fetch(RSVP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({slug:SLUG,nama:n,hadir:h,jumlah:j,pesan:u})});
+    tampilkanUcapan(n,h,j,u,true);
+    hitungUcapan();
+    alert('Makasih '+n+'!');
+    ucapan.value='';
+  }catch(e){alert('Gagal terkirim, coba lagi ya')}
+}
+async function muatUcapan(){
+  try{
+    const r=await fetch(RSVP_URL+'?slug='+SLUG);
+    const j=await r.json();
+    if(j.ok&&j.data.length){
+      wishList.innerHTML='';
+      j.data.forEach(x=>tampilkanUcapan(x.nama,x.hadir,x.jumlah,x.pesan,false));
+      hitungUcapan();
+    }
+  }catch(e){}
+}
+muatUcapan();
 const q=new URLSearchParams(location.search);if(q.get('to')){toNameCover.innerText=q.get('to');nama.value=q.get('to')}
 const target=new Date('2027-06-20T09:00:00+07:00').getTime();
 function tick(){let x=Math.max(0,target-Date.now());d.innerText=String(Math.floor(x/86400000)).padStart(2,'0');h.innerText=String(Math.floor(x%86400000/3600000)).padStart(2,'0');m.innerText=String(Math.floor(x%3600000/60000)).padStart(2,'0');s.innerText=String(Math.floor(x%60000/1000)).padStart(2,'0')}
